@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#06182c">
 <meta name="description" content="Неофициальный тренажёр дыхания по методу Вима Хофа. Нажмите на экран — пауза, ещё раз — продолжить.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&amp;display=swap" rel="stylesheet">
 <style>
 /* VOICE calm, cold, focused — a quiet coach
    IDEA a hole in winter ice: dark deep water, a glowing breath-orb
@@ -25,13 +25,9 @@ button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 .scr.on{display:flex}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
-
-<style>
-#setup{overflow-y:auto}
+<style>#setup{overflow-y:auto}
 .wrap{width:100%;max-width:520px;margin:auto 0}
-h1{font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:700;margin:6px 0 6px;text-wrap:balance}
+h1,.h1{font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:700;margin:6px 0 6px;text-wrap:balance}
 .lead{color:var(--mut);margin:0 0 18px}
 .mini{width:120px;height:120px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0,var(--ice2) 18%,var(--ice) 45%,rgba(143,211,255,.15) 72%,transparent 73%);box-shadow:0 0 60px rgba(143,211,255,.35);animation:br 6s ease-in-out infinite}
 @keyframes br{0%,100%{transform:scale(.7)}50%{transform:scale(1)}}
@@ -51,41 +47,6 @@ details li{margin:4px 0}
 .warn{border-color:rgba(255,179,107,.4)}
 .warn summary{color:var(--sun)}
 .note{color:var(--mut);font-size:13px;text-align:center;margin:16px 0 4px}
-</style>
-<section id="setup" class="scr on">
- <div class="wrap">
-  <div class="mini" aria-hidden="true"></div>
-  <h1>Дыхание по методу Вима Хофа</h1>
-  <p class="lead">Раунды глубоких вдохов, задержка на выдохе и восстановительный вдох. Во время сессии нажмите на экран — пауза, ещё раз — продолжить.</p>
-  <div class="set" id="opts">
-   <div class="row"><span>Вдохов за раунд</span><div class="seg" data-k="breaths"><button data-v="30">30</button><button data-v="35">35</button><button data-v="40">40</button></div></div>
-   <div class="row"><span>Раундов</span><div class="seg" data-k="rounds"><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div>
-   <div class="row"><span>Темп</span><div class="seg" data-k="pace"><button data-v="slow">Медл.</button><button data-v="normal">Обычн.</button><button data-v="fast">Быстр.</button></div></div>
-   <div class="row"><span>Звук</span><div class="seg" data-k="sound"><button data-v="1">Вкл</button><button data-v="0">Выкл</button></div></div>
-  </div>
-  <button class="go" id="start">Начать</button>
-  <p class="best" id="bestTxt"></p>
-  <details>
-   <summary>Как проходит раунд</summary>
-   <ol>
-    <li>Глубокий вдох животом и грудью, свободный выдох без усилия — столько раз, сколько выбрано.</li>
-    <li>После последнего выдоха не вдыхайте — задержка. Секундомер идёт, пока вы не нажмёте «Вдох».</li>
-    <li>Глубокий вдох и задержка на 15 секунд, затем выдох — и следующий раунд.</li>
-   </ol>
-  </details>
-  <details class="warn">
-   <summary>Безопасность</summary>
-   <ul>
-    <li>Только сидя или лёжа. Никогда — в воде, в ванне, за рулём или стоя: возможна потеря сознания.</li>
-    <li>Покалывание и лёгкое головокружение бывают, но при плохом самочувствии остановитесь.</li>
-    <li>При беременности, эпилепсии, болезнях сердца или давлении — сначала посоветуйтесь с врачом.</li>
-   </ul>
-  </details>
-  <p class="note">Неофициальный тренажёр. Не заменяет консультацию врача.</p>
- </div>
-</section>
-
-<style>
 #sess{justify-content:space-between;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
 .top{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .rnd{font-weight:500;color:var(--mut)}
@@ -112,26 +73,6 @@ details li{margin:4px 0}
 .pz .ic span{display:flex;gap:12px}.pz .ic span i{width:9px;height:32px;background:var(--ice);border-radius:3px}
 .pz h2{margin:0;font-size:34px}
 .pz p{margin:0;color:var(--mut)}
-</style>
-<section id="sess" class="scr" aria-live="polite">
- <div class="top">
-  <div class="rnd">Раунд <b id="rn">1</b> из <b id="rt">3</b></div>
-  <button class="ghost" id="stop">Завершить</button>
- </div>
- <div class="stage">
-  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="48"/><circle class="pc" id="pc" cx="50" cy="50" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg>
-  <div class="orb" id="orb"></div>
-  <div class="big" id="big"></div>
- </div>
- <div class="txt">
-  <p class="lbl" id="lbl">Приготовьтесь</p>
-  <p class="hint" id="hint"></p>
- </div>
- <button class="hold" id="holdBtn">Вдох</button>
- <div class="pz" id="pz"><div class="ic"><span><i></i><i></i></span></div><h2>Пауза</h2><p>Нажмите на экран, чтобы продолжить</p></div>
-</section>
-
-<style>
 #done{overflow-y:auto}
 .res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 16px;margin:14px 0}
 .rr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -145,13 +86,67 @@ details li{margin:4px 0}
 .st span{color:var(--mut);font-size:14px}
 .btns{display:grid;gap:10px}
 </style>
+</head>
+<body>
+
+<section id="setup" class="scr on">
+ <div class="wrap">
+  <div class="mini" aria-hidden="true"></div>
+  <h1>Дыхание по методу Вима Хофа</h1>
+  <p class="lead">Раунды глубоких вдохов, задержка на выдохе и восстановительный вдох. Во время сессии нажмите на экран — пауза, ещё раз — продолжить.</p>
+  <div class="set" id="opts">
+   <div class="row"><span>Вдохов за раунд</span><div class="seg" data-k="breaths"><button type="button" data-v="30">30</button><button type="button" data-v="35">35</button><button type="button" data-v="40">40</button></div></div>
+   <div class="row"><span>Раундов</span><div class="seg" data-k="rounds"><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></div>
+   <div class="row"><span>Темп</span><div class="seg" data-k="pace"><button type="button" data-v="slow">Медл.</button><button type="button" data-v="normal">Обычн.</button><button type="button" data-v="fast">Быстр.</button></div></div>
+   <div class="row"><span>Звук</span><div class="seg" data-k="sound"><button type="button" data-v="1">Вкл</button><button type="button" data-v="0">Выкл</button></div></div>
+  </div>
+  <button type="button" class="go" id="start">Начать</button>
+  <p class="best" id="bestTxt"></p>
+  <details>
+   <summary>Как проходит раунд</summary>
+   <ol>
+    <li>Глубокий вдох животом и грудью, свободный выдох без усилия — столько раз, сколько выбрано.</li>
+    <li>После последнего выдоха не вдыхайте — задержка. Секундомер идёт, пока вы не нажмёте «Вдох».</li>
+    <li>Глубокий вдох и задержка на 15 секунд, затем выдох — и следующий раунд.</li>
+   </ol>
+  </details>
+  <details class="warn">
+   <summary>Безопасность</summary>
+   <ul>
+    <li>Только сидя или лёжа. Никогда — в воде, в ванне, за рулём или стоя: возможна потеря сознания.</li>
+    <li>Покалывание и лёгкое головокружение бывают, но при плохом самочувствии остановитесь.</li>
+    <li>При беременности, эпилепсии, болезнях сердца или давлении — сначала посоветуйтесь с врачом.</li>
+   </ul>
+  </details>
+  <p class="note">Неофициальный тренажёр. Не заменяет консультацию врача.</p>
+ </div>
+</section>
+
+<section id="sess" class="scr" aria-live="polite">
+ <div class="top">
+  <div class="rnd">Раунд <b id="rn">1</b> из <b id="rt">3</b></div>
+  <button type="button" class="ghost" id="stop">Завершить</button>
+ </div>
+ <div class="stage">
+  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="48"/><circle class="pc" id="pc" cx="50" cy="50" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg>
+  <div class="orb" id="orb"></div>
+  <div class="big" id="big"></div>
+ </div>
+ <div class="txt">
+  <p class="lbl" id="lbl">Приготовьтесь</p>
+  <p class="hint" id="hint"></p>
+ </div>
+ <button type="button" class="hold" id="holdBtn">Вдох</button>
+ <div class="pz" id="pz"><div class="ic"><span><i></i><i></i></span></div><h2>Пауза</h2><p>Нажмите на экран, чтобы продолжить</p></div>
+</section>
+
 <section id="done" class="scr">
  <div class="wrap">
-  <h1>Готово</h1>
+  <h2 class="h1">Готово</h2>
   <p class="lead">Посидите спокойно минуту, дышите как обычно.</p>
   <div class="stats"><div class="st"><b id="avg">0:00</b><span>средняя задержка</span></div><div class="st"><b id="mx">0:00</b><span>лучшая сегодня</span></div></div>
   <div class="res" id="res"></div>
-  <div class="btns"><button class="go" id="again">Ещё раз</button><button class="ghost" id="toSet">Настройки</button></div>
+  <div class="btns"><button type="button" class="go" id="again">Ещё раз</button><button type="button" class="ghost" id="toSet">Настройки</button></div>
   <p class="best" id="bestTxt2"></p>
  </div>
 </section>
