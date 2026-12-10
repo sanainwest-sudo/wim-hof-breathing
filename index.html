@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Дыхание Вима Хофа</title>
+<meta name="claude:search" content="Тренажёр дыхания по методу Вима Хофа: раунды глубоких вдохов, задержка на выдохе с секундомером и восстановительный вдох на 15 секунд. Светящийся ледяной круг расширяется на вдохе и сжимается на выдохе, касание экрана ставит паузу и продолжает. Настраиваются число вдохов, раундов и темп, в конце видны результаты задержек. Похож на приложения-дыхалки и таймеры медитации.">
+<meta name="theme-color" content="#06182c">
+<meta name="description" content="Неофициальный тренажёр дыхания по методу Вима Хофа. Нажмите на экран — пауза, ещё раз — продолжить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, cold, focused — a quiet coach
+   IDEA a hole in winter ice: dark deep water, a glowing breath-orb
+   PICTURE the orb itself, growing on inhale, shrinking on exhale
+   COLOUR deep sea #06182c, ice #8fd3ff, warm sun accent #ffb36b for holds
+   TYPE Manrope 300 for big numbers, 500/700 for labels; LAYOUT one column, orb centre */
+:root{color-scheme:dark;--bg:#06182c;--bg2:#0d2c4c;--ice:#8fd3ff;--ice2:#d6f1ff;--sun:#ffb36b;--ink:#eaf6ff;--mut:#93b4cc;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(130% 90% at 50% 0%,var(--bg2),var(--bg) 70%);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 20px max(22px,env(safe-area-inset-bottom))}
+.scr.on{display:flex}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#setup{overflow-y:auto}
+.wrap{width:100%;max-width:520px;margin:auto 0}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:700;margin:6px 0 6px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 18px}
+.mini{width:120px;height:120px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0,var(--ice2) 18%,var(--ice) 45%,rgba(143,211,255,.15) 72%,transparent 73%);box-shadow:0 0 60px rgba(143,211,255,.35);animation:br 6s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.7)}50%{transform:scale(1)}}
+.set{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row>span{font-weight:500}
+.seg{display:flex;background:rgba(0,0,0,.25);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;min-width:52px;min-height:40px;padding:0 12px;border-radius:9px;color:var(--mut);font-weight:500}
+.seg button.on{background:var(--ice);color:#06182c}
+.go{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--ice);color:#06182c;font-size:19px;font-weight:700;box-shadow:0 10px 30px rgba(143,211,255,.25)}
+.best{text-align:center;color:var(--mut);font-size:14px;margin:10px 0 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:15px}
+summary{cursor:pointer;font-weight:500}
+details ol,details ul{padding-left:20px;margin:10px 0 4px;color:var(--mut)}
+details li{margin:4px 0}
+.warn{border-color:rgba(255,179,107,.4)}
+.warn summary{color:var(--sun)}
+.note{color:var(--mut);font-size:13px;text-align:center;margin:16px 0 4px}
+</style>
+<section id="setup" class="scr on">
+ <div class="wrap">
+  <div class="mini" aria-hidden="true"></div>
+  <h1>Дыхание по методу Вима Хофа</h1>
+  <p class="lead">Раунды глубоких вдохов, задержка на выдохе и восстановительный вдох. Во время сессии нажмите на экран — пауза, ещё раз — продолжить.</p>
+  <div class="set" id="opts">
+   <div class="row"><span>Вдохов за раунд</span><div class="seg" data-k="breaths"><button data-v="30">30</button><button data-v="35">35</button><button data-v="40">40</button></div></div>
+   <div class="row"><span>Раундов</span><div class="seg" data-k="rounds"><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div>
+   <div class="row"><span>Темп</span><div class="seg" data-k="pace"><button data-v="slow">Медл.</button><button data-v="normal">Обычн.</button><button data-v="fast">Быстр.</button></div></div>
+   <div class="row"><span>Звук</span><div class="seg" data-k="sound"><button data-v="1">Вкл</button><button data-v="0">Выкл</button></div></div>
+  </div>
+  <button class="go" id="start">Начать</button>
+  <p class="best" id="bestTxt"></p>
+  <details>
+   <summary>Как проходит раунд</summary>
+   <ol>
+    <li>Глубокий вдох животом и грудью, свободный выдох без усилия — столько раз, сколько выбрано.</li>
+    <li>После последнего выдоха не вдыхайте — задержка. Секундомер идёт, пока вы не нажмёте «Вдох».</li>
+    <li>Глубокий вдох и задержка на 15 секунд, затем выдох — и следующий раунд.</li>
+   </ol>
+  </details>
+  <details class="warn">
+   <summary>Безопасность</summary>
+   <ul>
+    <li>Только сидя или лёжа. Никогда — в воде, в ванне, за рулём или стоя: возможна потеря сознания.</li>
+    <li>Покалывание и лёгкое головокружение бывают, но при плохом самочувствии остановитесь.</li>
+    <li>При беременности, эпилепсии, болезнях сердца или давлении — сначала посоветуйтесь с врачом.</li>
+   </ul>
+  </details>
+  <p class="note">Неофициальный тренажёр. Не заменяет консультацию врача.</p>
+ </div>
+</section>
+
+<style>
+#sess{justify-content:space-between;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
+.top{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rnd{font-weight:500;color:var(--mut)}
+.rnd b{color:var(--ink)}
+.ghost{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 16px;font-weight:500}
+.stage{position:relative;width:min(78vw,52vh,380px);aspect-ratio:1;display:grid;place-items:center}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:1.6}
+.ring .bgc{stroke:var(--line)}
+.ring .pc{stroke:var(--ice);stroke-linecap:round;transition:stroke .4s}
+.orb{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0,var(--ice2) 16%,var(--ice) 46%,rgba(143,211,255,.22) 70%,rgba(143,211,255,0) 71%);box-shadow:0 0 90px rgba(143,211,255,.35),inset 0 0 40px rgba(255,255,255,.25);transform:scale(.45);will-change:transform}
+.orb.warm{background:radial-gradient(circle at 36% 30%,#fff 0,#ffe2c2 16%,var(--sun) 46%,rgba(255,179,107,.22) 70%,rgba(255,179,107,0) 71%);box-shadow:0 0 90px rgba(255,179,107,.35),inset 0 0 40px rgba(255,255,255,.25)}
+.big{position:relative;font-weight:300;font-size:clamp(56px,17vw,96px);line-height:1;color:#06182c;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.big.lt{color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.txt{text-align:center;min-height:110px}
+.lbl{font-size:clamp(24px,6.5vw,32px);font-weight:700;margin:0 0 6px;text-wrap:balance}
+.hint{color:var(--mut);margin:0 auto;max-width:340px}
+.hold{min-height:60px;min-width:220px;border:0;border-radius:18px;background:var(--sun);color:#3a1d00;font-size:20px;font-weight:700;box-shadow:0 10px 30px rgba(255,179,107,.3);visibility:hidden}
+.hold.on{visibility:visible}
+.pz{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,14,26,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:center;padding:20px}
+.pz.on{display:flex}
+.pz .ic{width:84px;height:84px;border-radius:50%;border:2px solid var(--ice);display:grid;place-items:center;margin-bottom:10px}
+.pz .ic::before,.pz .ic::after{content:""}
+.pz .ic span{display:flex;gap:12px}.pz .ic span i{width:9px;height:32px;background:var(--ice);border-radius:3px}
+.pz h2{margin:0;font-size:34px}
+.pz p{margin:0;color:var(--mut)}
+</style>
+<section id="sess" class="scr" aria-live="polite">
+ <div class="top">
+  <div class="rnd">Раунд <b id="rn">1</b> из <b id="rt">3</b></div>
+  <button class="ghost" id="stop">Завершить</button>
+ </div>
+ <div class="stage">
+  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="48"/><circle class="pc" id="pc" cx="50" cy="50" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg>
+  <div class="orb" id="orb"></div>
+  <div class="big" id="big"></div>
+ </div>
+ <div class="txt">
+  <p class="lbl" id="lbl">Приготовьтесь</p>
+  <p class="hint" id="hint"></p>
+ </div>
+ <button class="hold" id="holdBtn">Вдох</button>
+ <div class="pz" id="pz"><div class="ic"><span><i></i><i></i></span></div><h2>Пауза</h2><p>Нажмите на экран, чтобы продолжить</p></div>
+</section>
+
+<style>
+#done{overflow-y:auto}
+.res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 16px;margin:14px 0}
+.rr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rr:last-child{border-bottom:0}
+.rr .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.rr .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--sun));border-radius:6px}
+.rr b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.st b{display:block;font-size:30px;font-weight:300;font-variant-numeric:tabular-nums}
+.st span{color:var(--mut);font-size:14px}
+.btns{display:grid;gap:10px}
+</style>
+<section id="done" class="scr">
+ <div class="wrap">
+  <h1>Готово</h1>
+  <p class="lead">Посидите спокойно минуту, дышите как обычно.</p>
+  <div class="stats"><div class="st"><b id="avg">0:00</b><span>средняя задержка</span></div><div class="st"><b id="mx">0:00</b><span>лучшая сегодня</span></div></div>
+  <div class="res" id="res"></div>
+  <div class="btns"><button class="go" id="again">Ещё раз</button><button class="ghost" id="toSet">Настройки</button></div>
+  <p class="best" id="bestTxt2"></p>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const PACE={slow:4.4,normal:3.4,fast:2.6};   // seconds per breath (in+out)
+const IN=0.55;                                // share of the cycle spent inhaling
+const RECOVER=15, TR=2.5;                     // recovery hold, transition length
+const DEF={breaths:30,rounds:3,pace:'normal',sound:1};
+const CIRC=301.6;
+
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?Object.assign({},d,v):(v??d)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let cfg=load('wh_cfg',{...DEF});
+let best=+load('wh_best',0)||0;
+
+const fmt=s=>{s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const ease=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
+
+/* ---------- settings ---------- */
+function paintOpts(){
+ document.querySelectorAll('#opts .seg').forEach(seg=>{
+  const k=seg.dataset.k;
+  seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(cfg[k])===b.dataset.v));
+ });
+ const t=best?'Ваш рекорд задержки: '+fmt(best):'';
+ $('bestTxt').textContent=t; $('bestTxt2').textContent=t;
+}
+$('opts').addEventListener('click',e=>{
+ const b=e.target.closest('button'); if(!b) return;
+ const k=b.parentElement.dataset.k, v=b.dataset.v;
+ cfg[k]=(k==='pace')?v:+v; save('wh_cfg',cfg); paintOpts();
+});
+
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+
+/* ---------- sound ---------- */
+let ac=null;
+function initAudio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){ac=null}}
+function tone(f1,f2,dur,vol){
+ if(!cfg.sound||!ac) return;
+ try{
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.type='sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.06,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.05);
+ }catch(e){}
+}
+const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+/* ---------- keep screen awake ---------- */
+let wl=null;
+async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+function sleep(){try{wl&&wl.release()}catch(e){}wl=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st)wake()});
+
+/* ---------- session engine ---------- */
+let st=null,last=0;
+const orb=$('orb'),big=$('big'),lbl=$('lbl'),hint=$('hint'),pc=$('pc'),holdBtn=$('holdBtn'),pz=$('pz');
+
+function start(){
+ initAudio();
+ st={round:1,phase:'',t:0,holds:[],paused:false,sub:-1,scale:.45};
+ $('rt').textContent=cfg.rounds;
+ show('sess'); wake(); enter('breathe');
+ last=performance.now(); requestAnimationFrame(frame);
+}
+function enter(p){
+ st.phase=p; st.t=0; st.sub=-1; st.from=st.scale;
+ $('rn').textContent=st.round;
+ holdBtn.classList.toggle('on',p==='hold');
+ orb.classList.toggle('warm',p==='hold');
+ pc.style.stroke=(p==='hold')?'var(--sun)':'var(--ice)';
+ if(p==='out'){tone(330,180,2.2,.07);vib(80)}
+ if(p==='hold'){tone(523,523,.5,.05);vib([60,60,60])}
+ if(p==='rin'){tone(220,440,2.2,.07);vib(80)}
+ if(p==='rel'){tone(392,196,2.2,.06);vib(80)}
+}
+function togglePause(){
+ if(!st) return;
+ st.paused=!st.paused;
+ pz.classList.toggle('on',st.paused);
+ tone(st.paused?440:330,st.paused?330:440,.25,.05);
+ if(!st.paused) last=performance.now();
+}
+function endHold(){
+ if(!st||st.phase!=='hold') return;
+ st.holds.push(st.t);
+ if(st.paused){st.paused=false;pz.classList.remove('on')}
+ enter('rin');
+}
+function step(){
+ const p=st.phase;
+ if(p==='breathe'){
+  const c=PACE[cfg.pace]||3.4, n=Math.floor(st.t/c);
+  if(n>=cfg.breaths){enter('out');return}
+  const w=(st.t%c)/c, sub=n*2+(w<IN?0:1);
+  if(sub!==st.sub){st.sub=sub; if(sub%2===0)tone(200,300,c*IN,.045); else tone(300,200,c*(1-IN),.035)}
+  st.n=n; st.w=w;
+ }
+ else if(p==='out'&&st.t>=TR) enter('hold');
+ else if(p==='rin'&&st.t>=TR) enter('rhold');
+ else if(p==='rhold'&&st.t>=RECOVER) enter('rel');
+ else if(p==='rel'&&st.t>=TR){
+  if(st.round>=cfg.rounds) finish();
+  else{st.round++; enter('breathe')}
+ }
+}
+function render(){
+ const p=st.phase; let s=.45,b='',L='',H='',prog=0,light=false;
+ if(p==='breathe'){
+  const w=st.w||0;
+  s=w<IN?.45+.55*ease(w/IN):1-.55*ease((w-IN)/(1-IN));
+  b=String((st.n||0)+1); L=w<IN?'Вдох':'Выдох';
+  H='Полный вдох животом и грудью, выдох — просто отпустите';
+  prog=((st.n||0)+w)/cfg.breaths;
+ }else if(p==='out'){
+  s=st.from+(.32-st.from)*ease(st.t/TR); L='Выдохните и задержите';H='Не вдыхайте';prog=1;
+ }else if(p==='hold'){
+  s=.32+.02*Math.sin(st.t*1.6); b=fmt(st.t); light=true; L='Задержка дыхания';
+  H='Когда захочется вдохнуть — нажмите «Вдох»'; prog=(st.t%60)/60;
+ }else if(p==='rin'){
+  s=st.from+(1-st.from)*ease(st.t/TR); L='Глубокий вдох';H='Наберите полные лёгкие';prog=0;
+ }else if(p==='rhold'){
+  s=1; b=String(Math.max(1,Math.ceil(RECOVER-st.t))); L='Задержите вдох';H='Держите 15 секунд';prog=st.t/RECOVER;
+ }else if(p==='rel'){
+  s=1-(1-.45)*ease(st.t/TR); L='Выдох';H=st.round>=cfg.rounds?'Последний раунд завершён':'Сейчас начнётся раунд '+(st.round+1);prog=1;
+ }
+ st.scale=s;
+ orb.style.transform='scale('+s.toFixed(4)+')';
+ if(big.textContent!==b) big.textContent=b;
+ big.classList.toggle('lt',light||s<.6);
+ if(lbl.textContent!==L) lbl.textContent=L;
+ if(hint.textContent!==H) hint.textContent=H;
+ pc.setAttribute('stroke-dashoffset',(CIRC*(1-Math.min(1,Math.max(0,prog)))).toFixed(1));
+}
+function frame(now){
+ if(!st) return;
+ let dt=(now-last)/1000; last=now;
+ if(st.phase!=='hold') dt=Math.min(dt,.25);   // no jumps in breathing after the tab was hidden
+ if(!st.paused){st.t+=dt; step()}
+ if(st) {render(); requestAnimationFrame(frame)}
+}
+function finish(){
+ const h=st?st.holds:[]; st=null; sleep(); pz.classList.remove('on');
+ if(!h.length){show('setup');paintOpts();return}
+ const mx=Math.max(...h), avg=h.reduce((a,b)=>a+b,0)/h.length;
+ if(mx>best){best=mx;save('wh_best',Math.round(best))}
+ $('avg').textContent=fmt(avg); $('mx').textContent=fmt(mx);
+ $('res').innerHTML=h.map((v,i)=>'<div class="rr"><span>Раунд '+(i+1)+'</span><div class="bar"><i style="width:'+Math.max(4,v/mx*100).toFixed(1)+'%"></i></div><b>'+fmt(v)+'</b></div>').join('');
+ tone(523,784,1.2,.06); paintOpts(); show('done');
+}
+
+/* ---------- input ---------- */
+$('start').addEventListener('click',start);
+$('again').addEventListener('click',start);
+$('toSet').addEventListener('click',()=>{show('setup');paintOpts()});
+$('sess').addEventListener('click',e=>{if(e.target.closest('button'))return;togglePause()});
+holdBtn.addEventListener('click',e=>{e.stopPropagation();endHold()});
+$('stop').addEventListener('click',e=>{e.stopPropagation();if(st&&st.phase==='hold')st.holds.push(st.t);finish()});
+document.addEventListener('keydown',e=>{
+ if(!st) return;
+ if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.key==='Enter'){e.preventDefault();endHold()}
+ else if(e.key==='Escape'){$('stop').click()}
+});
+
+paintOpts();
+}
+</script>
+</body>
+</html>

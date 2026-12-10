@@ -1,0 +1,21 @@
+name: DAST — OWASP ZAP
+on:
+  workflow_run:
+    workflows: ["CI/CD — GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  zap:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ZAP baseline scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          allow_issue_writing: false
+          fail_action: false
