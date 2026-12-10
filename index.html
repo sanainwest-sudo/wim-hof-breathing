@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Дыхание Вима Хофа</title>
-<meta name="claude:search" content="Тренажёр дыхания по методу Вима Хофа: раунды глубоких вдохов, задержка на выдохе с секундомером и восстановительный вдох на 15 секунд. Светящийся ледяной круг расширяется на вдохе и сжимается на выдохе, касание экрана ставит паузу и продолжает. Настраиваются число вдохов, раундов и темп, в конце видны результаты задержек. Похож на приложения-дыхалки и таймеры медитации.">
+<title>Вим Хоф тынысы</title>
+<meta name="claude:search" content="Вим Хоф әдісі бойынша тыныс алу тренажеры, қазақ тілінде: терең тыныс раундтары, демді шығарып ұстау секундомерімен және 15 секундтық қалпына келтіретін тыныс. Мұзды шеңбер дем алғанда үлкейіп, шығарғанда кішірейеді; бір басу үзіліс, екі басу келесі кезең. Соңында раундтар графигі бар нәтиже суреті шығады, оны сурет немесе мәтін ретінде бөлісуге болады. Тыныс жаттығуы мен медитация таймерлеріне ұқсас.">
 <meta name="theme-color" content="#06182c">
-<meta name="description" content="Неофициальный тренажёр дыхания по методу Вима Хофа. Нажмите на экран — пауза, ещё раз — продолжить.">
+<meta name="description" content="Вим Хоф әдісімен тыныс алу тренажеры. Бір басу — үзіліс, екі басу — келесі кезең. Нәтижені графикпен бөлісіңіз.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&amp;display=swap" rel="stylesheet">
 <style>
 /* VOICE calm, cold, focused — a quiet coach
    IDEA a hole in winter ice: dark deep water, a glowing breath-orb
-   PICTURE the orb itself, growing on inhale, shrinking on exhale
+   PICTURE the orb itself, growing on inhale, shrinking on exhale; the result card with a chart
    COLOUR deep sea #06182c, ice #8fd3ff, warm sun accent #ffb36b for holds
    TYPE Manrope 300 for big numbers, 500/700 for labels; LAYOUT one column, orb centre */
 :root{color-scheme:dark;--bg:#06182c;--bg2:#0d2c4c;--ice:#8fd3ff;--ice2:#d6f1ff;--sun:#ffb36b;--ink:#eaf6ff;--mut:#93b4cc;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13)}
@@ -24,10 +24,11 @@ button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 .scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 20px max(22px,env(safe-area-inset-bottom))}
 .scr.on{display:flex}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style>#setup{overflow-y:auto}
+
+/* setup */
+#setup,#done{overflow-y:auto}
 .wrap{width:100%;max-width:520px;margin:auto 0}
-h1,.h1{font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:700;margin:6px 0 6px;text-wrap:balance}
+h1,.h1{font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:700;margin:6px 0;text-wrap:balance}
 .lead{color:var(--mut);margin:0 0 18px}
 .mini{width:120px;height:120px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0,var(--ice2) 18%,var(--ice) 45%,rgba(143,211,255,.15) 72%,transparent 73%);box-shadow:0 0 60px rgba(143,211,255,.35);animation:br 6s ease-in-out infinite}
 @keyframes br{0%,100%{transform:scale(.7)}50%{transform:scale(1)}}
@@ -40,6 +41,8 @@ h1,.h1{font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:700;margin:6p
 .seg button.on{background:var(--ice);color:#06182c}
 .go{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--ice);color:#06182c;font-size:19px;font-weight:700;box-shadow:0 10px 30px rgba(143,211,255,.25)}
 .best{text-align:center;color:var(--mut);font-size:14px;margin:10px 0 0}
+.how{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:16px 0 0;font-size:15px;color:var(--mut)}
+.how b{color:var(--ink);white-space:nowrap}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:15px}
 summary{cursor:pointer;font-weight:500}
 details ol,details ul{padding-left:20px;margin:10px 0 4px;color:var(--mut)}
@@ -47,6 +50,8 @@ details li{margin:4px 0}
 .warn{border-color:rgba(255,179,107,.4)}
 .warn summary{color:var(--sun)}
 .note{color:var(--mut);font-size:13px;text-align:center;margin:16px 0 4px}
+
+/* session */
 #sess{justify-content:space-between;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
 .top{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .rnd{font-weight:500;color:var(--mut)}
@@ -69,22 +74,18 @@ details li{margin:4px 0}
 .pz{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,14,26,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:center;padding:20px}
 .pz.on{display:flex}
 .pz .ic{width:84px;height:84px;border-radius:50%;border:2px solid var(--ice);display:grid;place-items:center;margin-bottom:10px}
-.pz .ic::before,.pz .ic::after{content:""}
 .pz .ic span{display:flex;gap:12px}.pz .ic span i{width:9px;height:32px;background:var(--ice);border-radius:3px}
 .pz h2{margin:0;font-size:34px}
-.pz p{margin:0;color:var(--mut)}
-#done{overflow-y:auto}
-.res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 16px;margin:14px 0}
-.rr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.rr:last-child{border-bottom:0}
-.rr .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
-.rr .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--sun));border-radius:6px}
-.rr b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
-.st b{display:block;font-size:30px;font-weight:300;font-variant-numeric:tabular-nums}
-.st span{color:var(--mut);font-size:14px}
+.pz p{margin:0;color:var(--mut);max-width:300px}
+.flash{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);background:rgba(4,14,26,.85);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.flash.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* done */
+#card{display:block;width:100%;height:auto;border-radius:18px;margin:14px 0 16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .btns{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#06182c;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -92,40 +93,41 @@ details li{margin:4px 0}
 <section id="setup" class="scr on">
  <div class="wrap">
   <div class="mini" aria-hidden="true"></div>
-  <h1>Дыхание по методу Вима Хофа</h1>
-  <p class="lead">Раунды глубоких вдохов, задержка на выдохе и восстановительный вдох. Во время сессии нажмите на экран — пауза, ещё раз — продолжить.</p>
+  <h1>Вим Хоф әдісімен тыныс алу</h1>
+  <p class="lead">Терең тыныс раундтары, демді шығарып ұстау және қалпына келтіретін тыныс.</p>
   <div class="set" id="opts">
-   <div class="row"><span>Вдохов за раунд</span><div class="seg" data-k="breaths"><button type="button" data-v="30">30</button><button type="button" data-v="35">35</button><button type="button" data-v="40">40</button></div></div>
-   <div class="row"><span>Раундов</span><div class="seg" data-k="rounds"><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></div>
-   <div class="row"><span>Темп</span><div class="seg" data-k="pace"><button type="button" data-v="slow">Медл.</button><button type="button" data-v="normal">Обычн.</button><button type="button" data-v="fast">Быстр.</button></div></div>
-   <div class="row"><span>Звук</span><div class="seg" data-k="sound"><button type="button" data-v="1">Вкл</button><button type="button" data-v="0">Выкл</button></div></div>
+   <div class="row"><span>Раундтағы тыныс</span><div class="seg" data-k="breaths"><button type="button" data-v="30">30</button><button type="button" data-v="35">35</button><button type="button" data-v="40">40</button></div></div>
+   <div class="row"><span>Раунд саны</span><div class="seg" data-k="rounds"><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></div>
+   <div class="row"><span>Қарқын</span><div class="seg" data-k="pace"><button type="button" data-v="slow">Баяу</button><button type="button" data-v="normal">Орташа</button><button type="button" data-v="fast">Жылдам</button></div></div>
+   <div class="row"><span>Дыбыс</span><div class="seg" data-k="sound"><button type="button" data-v="1">Қосулы</button><button type="button" data-v="0">Өшірулі</button></div></div>
   </div>
-  <button type="button" class="go" id="start">Начать</button>
+  <button type="button" class="go" id="start">Бастау</button>
   <p class="best" id="bestTxt"></p>
+  <div class="how"><b>1 рет басу</b><span>үзіліс / жалғастыру</span><b>2 рет басу</b><span>келесі кезеңге өту</span></div>
   <details>
-   <summary>Как проходит раунд</summary>
+   <summary>Раунд қалай өтеді</summary>
    <ol>
-    <li>Глубокий вдох животом и грудью, свободный выдох без усилия — столько раз, сколько выбрано.</li>
-    <li>После последнего выдоха не вдыхайте — задержка. Секундомер идёт, пока вы не нажмёте «Вдох».</li>
-    <li>Глубокий вдох и задержка на 15 секунд, затем выдох — и следующий раунд.</li>
+    <li>Ішпен және кеудемен терең дем алып, күш салмай еркін шығарыңыз — таңдалған санға дейін.</li>
+    <li>Соңғы демді шығарған соң дем алмаңыз — ұстау. Секундомер «Дем алу» батырмасын немесе экранды екі рет басқанша жүреді.</li>
+    <li>Терең дем алып, 15 секунд ұстаңыз, сосын шығарыңыз — келесі раунд басталады.</li>
    </ol>
   </details>
   <details class="warn">
-   <summary>Безопасность</summary>
+   <summary>Қауіпсіздік</summary>
    <ul>
-    <li>Только сидя или лёжа. Никогда — в воде, в ванне, за рулём или стоя: возможна потеря сознания.</li>
-    <li>Покалывание и лёгкое головокружение бывают, но при плохом самочувствии остановитесь.</li>
-    <li>При беременности, эпилепсии, болезнях сердца или давлении — сначала посоветуйтесь с врачом.</li>
+    <li>Тек отырып немесе жатып жасаңыз. Ешқашан суда, ваннада, көлік жүргізгенде немесе тұрып жасамаңыз: есіңізден танып қалуыңыз мүмкін.</li>
+    <li>Шаншу мен жеңіл бас айналу болуы мүмкін, бірақ халіңіз нашарласа — тоқтаңыз.</li>
+    <li>Жүктілік, эпилепсия, жүрек немесе қан қысымы ауруы болса — алдымен дәрігермен кеңесіңіз.</li>
    </ul>
   </details>
-  <p class="note">Неофициальный тренажёр. Не заменяет консультацию врача.</p>
+  <p class="note">Бейресми тренажер. Дәрігер кеңесін алмастырмайды.</p>
  </div>
 </section>
 
 <section id="sess" class="scr" aria-live="polite">
  <div class="top">
-  <div class="rnd">Раунд <b id="rn">1</b> из <b id="rt">3</b></div>
-  <button type="button" class="ghost" id="stop">Завершить</button>
+  <div class="rnd">Раунд <b id="rn">1</b> / <b id="rt">3</b></div>
+  <button type="button" class="ghost" id="stop">Аяқтау</button>
  </div>
  <div class="stage">
   <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="48"/><circle class="pc" id="pc" cx="50" cy="50" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg>
@@ -133,23 +135,28 @@ details li{margin:4px 0}
   <div class="big" id="big"></div>
  </div>
  <div class="txt">
-  <p class="lbl" id="lbl">Приготовьтесь</p>
+  <p class="lbl" id="lbl">Дайындалыңыз</p>
   <p class="hint" id="hint"></p>
  </div>
- <button type="button" class="hold" id="holdBtn">Вдох</button>
- <div class="pz" id="pz"><div class="ic"><span><i></i><i></i></span></div><h2>Пауза</h2><p>Нажмите на экран, чтобы продолжить</p></div>
+ <button type="button" class="hold" id="holdBtn">Дем алу</button>
+ <div class="flash" id="flash">Келесі кезең</div>
+ <div class="pz" id="pz"><div class="ic"><span><i></i><i></i></span></div><h2>Үзіліс</h2><p>Жалғастыру үшін экранды бір рет басыңыз. Екі рет басу — келесі кезең.</p></div>
 </section>
 
 <section id="done" class="scr">
  <div class="wrap">
-  <h2 class="h1">Готово</h2>
-  <p class="lead">Посидите спокойно минуту, дышите как обычно.</p>
-  <div class="stats"><div class="st"><b id="avg">0:00</b><span>средняя задержка</span></div><div class="st"><b id="mx">0:00</b><span>лучшая сегодня</span></div></div>
-  <div class="res" id="res"></div>
-  <div class="btns"><button type="button" class="go" id="again">Ещё раз</button><button type="button" class="ghost" id="toSet">Настройки</button></div>
+  <h2 class="h1">Жарайсыз!</h2>
+  <p class="lead">Бір минут тыныш отырып, әдеттегідей тыныс алыңыз.</p>
+  <canvas id="card" width="1080" height="1350" role="img" aria-label="Нәтиже графигі"></canvas>
+  <div class="btns">
+   <button type="button" class="go" id="shareImg">Суретпен бөлісу</button>
+   <div class="two"><button type="button" class="ghost" id="shareTxt">Мәтінмен бөлісу</button><button type="button" class="ghost" id="again">Тағы да</button></div>
+   <button type="button" class="ghost" id="toSet">Баптаулар</button>
+  </div>
   <p class="best" id="bestTxt2"></p>
  </div>
 </section>
+<div class="toast" id="toast"></div>
 
 <script>
 {
@@ -158,14 +165,16 @@ const PACE={slow:4.4,normal:3.4,fast:2.6};   // seconds per breath (in+out)
 const IN=0.55;                                // share of the cycle spent inhaling
 const RECOVER=15, TR=2.5;                     // recovery hold, transition length
 const DEF={breaths:30,rounds:3,pace:'normal',sound:1};
-const CIRC=301.6;
+const CIRC=301.6, DBL=300;                    // ring length, double-tap window (ms)
+const SITE=location.hostname.endsWith('github.io')?location.origin+location.pathname:'https://sanainwest-sudo.github.io/wim-hof-breathing/';
 
-function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?Object.assign({},d,v):(v??d)}catch(e){return d}}
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-let cfg=load('wh_cfg',{...DEF});
+let cfg=Object.assign({...DEF},load('wh_cfg',{}));
 let best=+load('wh_best',0)||0;
+let hist=load('wh_hist',[]); if(!Array.isArray(hist)) hist=[];
 
-const fmt=s=>{s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const fmt=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const ease=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
 
 /* ---------- settings ---------- */
@@ -174,7 +183,7 @@ function paintOpts(){
   const k=seg.dataset.k;
   seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(cfg[k])===b.dataset.v));
  });
- const t=best?'Ваш рекорд задержки: '+fmt(best):'';
+ const t=best?'Сіздің рекордыңыз: '+fmt(best):'';
  $('bestTxt').textContent=t; $('bestTxt2').textContent=t;
 }
 $('opts').addEventListener('click',e=>{
@@ -182,8 +191,9 @@ $('opts').addEventListener('click',e=>{
  const k=b.parentElement.dataset.k, v=b.dataset.v;
  cfg[k]=(k==='pace')?v:+v; save('wh_cfg',cfg); paintOpts();
 });
-
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+let toastT=0;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
 
 /* ---------- sound ---------- */
 let ac=null;
@@ -227,18 +237,31 @@ function enter(p){
  if(p==='rin'){tone(220,440,2.2,.07);vib(80)}
  if(p==='rel'){tone(392,196,2.2,.06);vib(80)}
 }
+function nextRound(){ if(st.round>=cfg.rounds) finish(); else {st.round++; enter('breathe')} }
+function setPaused(v){ st.paused=v; pz.classList.toggle('on',v); if(!v) last=performance.now() }
 function togglePause(){
  if(!st) return;
- st.paused=!st.paused;
- pz.classList.toggle('on',st.paused);
+ setPaused(!st.paused);
  tone(st.paused?440:330,st.paused?330:440,.25,.05);
- if(!st.paused) last=performance.now();
 }
 function endHold(){
  if(!st||st.phase!=='hold') return;
  st.holds.push(st.t);
- if(st.paused){st.paused=false;pz.classList.remove('on')}
+ if(st.paused) setPaused(false);
  enter('rin');
+}
+let flashT=0;
+function skip(){
+ if(!st) return;
+ if(st.paused) setPaused(false);
+ const f=$('flash'); f.classList.add('on'); clearTimeout(flashT); flashT=setTimeout(()=>f.classList.remove('on'),700);
+ const p=st.phase;
+ if(p==='breathe') enter('out');
+ else if(p==='out') enter('hold');
+ else if(p==='hold') endHold();
+ else if(p==='rin') enter('rhold');
+ else if(p==='rhold') enter('rel');
+ else if(p==='rel') nextRound();
 }
 function step(){
  const p=st.phase;
@@ -252,30 +275,27 @@ function step(){
  else if(p==='out'&&st.t>=TR) enter('hold');
  else if(p==='rin'&&st.t>=TR) enter('rhold');
  else if(p==='rhold'&&st.t>=RECOVER) enter('rel');
- else if(p==='rel'&&st.t>=TR){
-  if(st.round>=cfg.rounds) finish();
-  else{st.round++; enter('breathe')}
- }
+ else if(p==='rel'&&st.t>=TR) nextRound();
 }
 function render(){
  const p=st.phase; let s=.45,b='',L='',H='',prog=0,light=false;
  if(p==='breathe'){
   const w=st.w||0;
   s=w<IN?.45+.55*ease(w/IN):1-.55*ease((w-IN)/(1-IN));
-  b=String((st.n||0)+1); L=w<IN?'Вдох':'Выдох';
-  H='Полный вдох животом и грудью, выдох — просто отпустите';
+  b=String((st.n||0)+1); L=w<IN?'Демді алыңыз':'Демді шығарыңыз';
+  H='Ішпен және кеудемен толық дем алыңыз, шығарғанда жай босаңсыңыз';
   prog=((st.n||0)+w)/cfg.breaths;
  }else if(p==='out'){
-  s=st.from+(.32-st.from)*ease(st.t/TR); L='Выдохните и задержите';H='Не вдыхайте';prog=1;
+  s=st.from+(.32-st.from)*ease(st.t/TR); L='Демді шығарып, ұстаңыз';H='Дем алмаңыз';prog=1;
  }else if(p==='hold'){
-  s=.32+.02*Math.sin(st.t*1.6); b=fmt(st.t); light=true; L='Задержка дыхания';
-  H='Когда захочется вдохнуть — нажмите «Вдох»'; prog=(st.t%60)/60;
+  s=.32+.02*Math.sin(st.t*1.6); b=fmt(Math.floor(st.t)); light=true; L='Демді ұстау';
+  H='Дем алғыңыз келгенде «Дем алу» батырмасын басыңыз немесе экранды екі рет басыңыз'; prog=(st.t%60)/60;
  }else if(p==='rin'){
-  s=st.from+(1-st.from)*ease(st.t/TR); L='Глубокий вдох';H='Наберите полные лёгкие';prog=0;
+  s=st.from+(1-st.from)*ease(st.t/TR); L='Терең дем алыңыз';H='Өкпеңізді толтырыңыз';prog=0;
  }else if(p==='rhold'){
-  s=1; b=String(Math.max(1,Math.ceil(RECOVER-st.t))); L='Задержите вдох';H='Держите 15 секунд';prog=st.t/RECOVER;
+  s=1; b=String(Math.max(1,Math.ceil(RECOVER-st.t))); L='Демді ұстаңыз';H='15 секунд ұстаңыз';prog=st.t/RECOVER;
  }else if(p==='rel'){
-  s=1-(1-.45)*ease(st.t/TR); L='Выдох';H=st.round>=cfg.rounds?'Последний раунд завершён':'Сейчас начнётся раунд '+(st.round+1);prog=1;
+  s=1-(1-.45)*ease(st.t/TR); L='Демді шығарыңыз';H=st.round>=cfg.rounds?'Соңғы раунд аяқталды':'Қазір '+(st.round+1)+'-раунд басталады';prog=1;
  }
  st.scale=s;
  orb.style.transform='scale('+s.toFixed(4)+')';
@@ -290,29 +310,114 @@ function frame(now){
  let dt=(now-last)/1000; last=now;
  if(st.phase!=='hold') dt=Math.min(dt,.25);   // no jumps in breathing after the tab was hidden
  if(!st.paused){st.t+=dt; step()}
- if(st) {render(); requestAnimationFrame(frame)}
-}
-function finish(){
- const h=st?st.holds:[]; st=null; sleep(); pz.classList.remove('on');
- if(!h.length){show('setup');paintOpts();return}
- const mx=Math.max(...h), avg=h.reduce((a,b)=>a+b,0)/h.length;
- if(mx>best){best=mx;save('wh_best',Math.round(best))}
- $('avg').textContent=fmt(avg); $('mx').textContent=fmt(mx);
- $('res').innerHTML=h.map((v,i)=>'<div class="rr"><span>Раунд '+(i+1)+'</span><div class="bar"><i style="width:'+Math.max(4,v/mx*100).toFixed(1)+'%"></i></div><b>'+fmt(v)+'</b></div>').join('');
- tone(523,784,1.2,.06); paintOpts(); show('done');
+ if(st){render(); requestAnimationFrame(frame)}
 }
 
-/* ---------- input ---------- */
+/* ---------- results ---------- */
+let res=null;
+function finish(){
+ const h=st?st.holds.map(v=>Math.round(v)):[]; st=null; sleep(); setTimeout(()=>pz.classList.remove('on'));
+ if(!h.length){show('setup');paintOpts();return}
+ const mx=Math.max(...h);
+ if(mx>best){best=mx;save('wh_best',best)}
+ hist.push({d:Date.now(),h}); hist=hist.slice(-30); save('wh_hist',hist);
+ res={h,date:new Date(),breaths:cfg.breaths};
+ tone(523,784,1.2,.06); paintOpts(); show('done');
+ drawCard();
+ if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Manrope').then(drawCard,()=>{});
+}
+function rr(x,X,y,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(X,y,w,h,r);else x.rect(X,y,w,h);x.fill()}
+function drawCard(){
+ if(!res) return;
+ const c=$('card'),x=c.getContext('2d'),W=1080,H=1350,F='Manrope, system-ui, sans-serif',h=res.h;
+ const mx=Math.max(...h), avg=h.reduce((a,b)=>a+b,0)/h.length;
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0f3256');g.addColorStop(1,'#06182c');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ g=x.createRadialGradient(950,130,10,950,130,230);g.addColorStop(0,'rgba(230,247,255,.95)');g.addColorStop(.35,'rgba(143,211,255,.55)');g.addColorStop(1,'rgba(143,211,255,0)');
+ x.fillStyle=g;x.beginPath();x.arc(950,130,230,0,Math.PI*2);x.fill();
+ x.textBaseline='alphabetic';x.textAlign='left';
+ x.fillStyle='#eaf6ff';x.font='700 70px '+F;x.fillText('Вим Хоф тынысы',72,150);
+ const MON=['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],dd=res.date,ds=dd.getDate()+' '+MON[dd.getMonth()]+' '+dd.getFullYear();
+ x.fillStyle='#93b4cc';x.font='500 34px '+F;x.fillText(ds+' · '+h.length+' раунд · '+res.breaths+' тыныс',72,206);
+ // stat tiles
+ [[72,'Орташа ұстау',fmt(avg),'#eaf6ff'],[552,'Ең ұзақ',fmt(mx),'#ffb36b']].forEach(([X,l,v,col])=>{
+  x.fillStyle='rgba(255,255,255,.07)';rr(x,X,256,456,200,28);
+  x.fillStyle='#93b4cc';x.font='500 32px '+F;x.fillText(l,X+36,312);
+  x.fillStyle=col;x.font='300 104px '+F;x.fillText(v,X+32,420);
+ });
+ // round chart
+ x.fillStyle='#eaf6ff';x.font='700 38px '+F;x.fillText('Раундтар бойынша ұстау',72,546);
+ const L=72,R=1008,T=600,B=1000,n=h.length;
+ const top=Math.max(60,Math.ceil(mx*1.15/30)*30), step=top<=120?30:60;
+ x.strokeStyle='rgba(255,255,255,.1)';x.lineWidth=2;x.fillStyle='#93b4cc';x.font='500 24px '+F;
+ for(let v=0;v<=top;v+=step){const y=B-(B-T)*v/top;x.beginPath();x.moveTo(L+70,y);x.lineTo(R,y);x.stroke();x.textAlign='right';x.fillText(fmt(v),L+56,y+8)}
+ const area=R-(L+90),gap=28,bw=Math.min(150,(area-gap*(n-1))/n),start=L+90+(area-(bw*n+gap*(n-1)))/2;
+ h.forEach((v,i)=>{
+  const X=start+i*(bw+gap),bh=Math.max(6,(B-T)*v/top),y=B-bh;
+  const bg=x.createLinearGradient(0,y,0,B);bg.addColorStop(0,v===mx?'#ffb36b':'#bfe6ff');bg.addColorStop(1,'#3d8fc6');
+  x.fillStyle=bg;rr(x,X,y,bw,bh,[14,14,4,4]);
+  x.textAlign='center';x.fillStyle='#eaf6ff';x.font='700 34px '+F;x.fillText(fmt(v),X+bw/2,y-16);
+  x.fillStyle='#93b4cc';x.font='500 26px '+F;x.fillText((i+1)+'-раунд',X+bw/2,B+42);
+ });
+ const ay=B-(B-T)*avg/top;
+ x.setLineDash([14,12]);x.strokeStyle='rgba(234,246,255,.55)';x.lineWidth=3;x.beginPath();x.moveTo(L+70,ay);x.lineTo(R,ay);x.stroke();x.setLineDash([]);
+ x.textAlign='right';x.fillStyle='#93b4cc';x.font='500 26px '+F;x.fillText('- - орташа',R,546);
+ // history
+ const hs=hist.slice(-12).map(s=>Math.max(...s.h));
+ x.textAlign='left';
+ if(hs.length>=2){
+  x.fillStyle='#eaf6ff';x.font='700 32px '+F;x.fillText('Соңғы сессиялар',72,1118);
+  x.fillStyle='#93b4cc';x.font='500 26px '+F;x.fillText('ең ұзақ ұстау',72+x.measureText('Соңғы сессиялар').width*1.25+18,1118);
+  const hm=Math.max(...hs),HL=72,HR=1008,HT=1140,HB=1236,hw=(HR-HL-10*(hs.length-1))/hs.length;
+  hs.forEach((v,i)=>{const bh=Math.max(6,(HB-HT)*v/hm);x.fillStyle=i===hs.length-1?'#ffb36b':'rgba(143,211,255,.55)';rr(x,HL+i*(hw+10),HB-bh,hw,bh,6)});
+ }
+ x.fillStyle='#93b4cc';x.font='500 27px '+F;x.textAlign='left';x.fillText(SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),72,1300);
+ x.textAlign='right';x.fillStyle='#ffb36b';x.font='700 30px '+F;x.fillText('Рекорд '+fmt(best),1008,1300);
+}
+function shareMsg(){
+ return 'Вим Хоф тынысы: '+res.h.length+' раунд, ұстау '+res.h.map(fmt).join(' · ')+'. Ең ұзақ '+fmt(Math.max(...res.h))+'. Өзіңіз байқап көріңіз:';
+}
+async function shareImg(){
+ if(!res) return;
+ try{
+  const blob=await new Promise((ok,no)=>$('card').toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
+  const file=new File([blob],'wim-hof-natizhe.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:'Вим Хоф тынысы',text:shareMsg()+' '+SITE});return;
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  toast('Сурет жүктелді');
+ }catch(e){ if(e&&e.name==='AbortError') return; toast('Суретпен бөлісу мүмкін болмады') }
+}
+async function shareTxt(){
+ if(!res) return;
+ try{ if(navigator.share){await navigator.share({title:'Вим Хоф тынысы',text:shareMsg(),url:SITE});return} }
+ catch(e){ if(e&&e.name==='AbortError') return }
+ try{await navigator.clipboard.writeText(shareMsg()+' '+SITE);toast('Мәтін көшірілді')}catch(e){toast('Көшіру мүмкін болмады')}
+}
+
+/* ---------- input: 1 tap = pause, 2 taps = next phase ---------- */
+let tapAt=0,tapTimer=null;
+$('sess').addEventListener('pointerup',e=>{
+ if(e.target.closest('button')||!st) return;
+ const now=performance.now();
+ if(tapTimer&&now-tapAt<DBL){clearTimeout(tapTimer);tapTimer=null;tapAt=0;skip();return}
+ tapAt=now; clearTimeout(tapTimer);
+ tapTimer=setTimeout(()=>{tapTimer=null;togglePause()},DBL);
+});
+$('sess').addEventListener('dblclick',e=>e.preventDefault());
 $('start').addEventListener('click',start);
 $('again').addEventListener('click',start);
 $('toSet').addEventListener('click',()=>{show('setup');paintOpts()});
-$('sess').addEventListener('click',e=>{if(e.target.closest('button'))return;togglePause()});
+$('shareImg').addEventListener('click',shareImg);
+$('shareTxt').addEventListener('click',shareTxt);
 holdBtn.addEventListener('click',e=>{e.stopPropagation();endHold()});
-$('stop').addEventListener('click',e=>{e.stopPropagation();if(st&&st.phase==='hold')st.holds.push(st.t);finish()});
+$('stop').addEventListener('click',e=>{e.stopPropagation();clearTimeout(tapTimer);tapTimer=null;if(st&&st.phase==='hold')st.holds.push(st.t);finish()});
 document.addEventListener('keydown',e=>{
  if(!st) return;
  if(e.code==='Space'){e.preventDefault();togglePause()}
- else if(e.key==='Enter'){e.preventDefault();endHold()}
+ else if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();skip()}
  else if(e.key==='Escape'){$('stop').click()}
 });
 
